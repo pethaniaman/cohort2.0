@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      .container {
+        border: 2px solid black;
+        height: 100vh;
+        display: grid;
+        grid-template-columns: 1fr 2fr 1fr;
+        grid-template-rows: 1/ 12fr;
+        grid-template-areas:
+          "header header header"
+          "sidebar navigation ads"
+          "sidebar main ads"
+          "sidebar main ads"
+          "sidebar main ads"
+          "sidebar main ads"
+          "sidebar main ads"
+          "sidebar main ads"
+          "sidebar main ads"
+          "sidebar main ads"
+          "sidebar main ads"
+          "footer footer footer";
+        grid-gap: 3px;
+      }
+
+      .item {
+        background-color: pink;
+        text-align: center;
+        align-content: center;
+        /* border: 1px solid black; */
+      }
+
+      .item1 {
+        grid-area: header;
+      }
+      .item2 {
+        grid-area: sidebar;
+      }
+      .item3 {
+        grid-area: navigation;
+      }
+      .item4 {
+        grid-area: ads;
+      }
+      .item5 {
+        grid-area: main;
+      }
+      .item6 {
+        grid-area: footer;
+      }
+
+      @media screen and (max-width: 375px) {
+        .container {
+          height: 100vh;
+          grid-template-columns: 30% 70%;
+          grid-template-rows: repeat(1/ 12fr);
+          grid-template-areas:
+            "header header"
+            "navigation navigation"
+            "sidebar main"
+            "sidebar main"
+            "sidebar main"
+            "sidebar main"
+            "sidebar main"
+            "sidebar main"
+            "ads main"
+            "ads main"
+            "ads main"
+            "ads footer";
+          grid-gap: 2px;
+        }
+      }
+
+      @media screen and (max-width: 230px) {
+        .container {
+          height: 100vh;
+          grid-template-columns: 100%;
+          grid-template-rows: repeat(1/ 12fr);
+          grid-template-areas:
+            "header"
+            "navigation"
+            "sidebar"
+            "main"
+            "main"
+            "main"
+            "main"
+            "main"
+            "main"
+            "main"
+            "ads"
+            "footer";
+          grid-gap: 2px;
+        }
+
+        .item {
+          font-size: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="item item1">header</div>
+      <div class="item item2">sidebar</div>
+      <div class="item item3">navigation</div>
+      <div class="item item4">ads</div>
+      <div class="item item5">main</div>
+      <div class="item item6">footer</div>
+    </div>
+  </body>
+</html>
